@@ -1,0 +1,24 @@
+4.1. Registrar un nuevo pedido
+--------------------------------
+Método HTTP: POST
+Endpoint: /api/pedidos
+
+Descripción:
+- Registra un nuevo pedido en el sistema.
+- El pedido se agrega a:
+  - La lista simplemente enlazada de pedidos. ---------- REALIZADO
+  - La cola de pedidos por despachar. ---------- REALIZADO
+- Por defecto, el estado del pedido debe ser "REGISTRADO". ---------- REALIZADO
+- Se debe generar un id único (por ejemplo, incremental). ---------- REALIZADO
+
+Validaciones:
+- nombreCliente no debe ser nulo ni vacío. ---------- REALIZADO
+- descripcion no debe ser nula ni vacía. ---------- REALIZADO
+- monto debe ser mayor a 0. ---------- REALIZADO
+- En caso de error de validación, regresar código 400 (Bad Request) con un mensaje claro. ---------- REALIZADO
+
+Operaciones internas:
+- Crear un nuevo Pedido. ---------- REALIZADO
+- Insertarlo en la lista. ---------- REALIZADO
+- Encolarlo en la cola de pendientes. ---------- REALIZADO
+- Registrar la operación en la pila de historial como tipo "CREAR". <------------------------------- REALIZADO
